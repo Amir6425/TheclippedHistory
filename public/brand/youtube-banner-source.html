@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=block" rel="stylesheet">
+<style>
+body{margin:0}
+#b{position:relative;width:2560px;height:1440px;overflow:hidden;font-family:Cinzel;background:radial-gradient(ellipse 60% 55% at 50% 50%,#20262d 0%,#111418 60%,#08090b 100%)}
+#bg{position:absolute;inset:0}
+.wrap{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wm{display:flex;align-items:center}
+.the{color:#EFE6D2;font-weight:700;letter-spacing:.3em;font-size:34px;margin-right:24px}
+.slice{position:relative;display:inline-block;font-weight:900;line-height:1;font-size:98px}
+.slice span{display:block;background:linear-gradient(#F1D58A,#C9A24A 55%,#8C6A24);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .04em}
+.slice .a{clip-path:polygon(0 0,100% 0,100% 47%,0 58%);transform:translate(.11em,-.08em)}
+.slice .b{position:absolute;inset:0;clip-path:polygon(0 58%,100% 47%,100% 100%,0 100%)}
+.his{color:#EFE6D2;font-weight:700;letter-spacing:.04em;line-height:1;font-size:98px;margin-left:36px}
+.tag{margin-top:46px;display:flex;align-items:center;gap:28px;color:#cfc6b4;font-size:34px;letter-spacing:.32em;font-weight:400}
+.tag i{display:block;width:140px;height:2px;background:#C9A24A}
+.tag b{display:block;width:14px;height:14px;background:#C9A24A;transform:rotate(45deg)}
+</style></head><body>
+<div id="b">
+<svg id="bg" width="2560" height="1440">
+<defs><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0"/></filter></defs>
+<rect width="2560" height="1440" filter="url(#g)"/>
+<g fill="#EFE6D2" opacity=".04">
+ <polygon points="120,1440 420,1080 720,1440"/><polygon points="560,1440 740,1230 920,1440"/>
+ <g transform="translate(1000,1440)"><rect x="0" y="-300" width="150" height="22"/><rect x="18" y="-278" width="114" height="250"/><rect x="0" y="-28" width="150" height="28"/></g>
+ <g transform="translate(1200,1440)"><rect x="0" y="-240" width="150" height="22"/><rect x="18" y="-218" width="114" height="190"/><rect x="0" y="-28" width="150" height="28"/></g>
+ <path d="M1500,1440 L1500,1180 A160,160 0 0 1 1820,1180 L1820,1440 L1740,1440 L1740,1200 A80,80 0 0 0 1580,1200 L1580,1440 Z"/>
+ <g transform="translate(1960,1400)"><path d="M0,-20 L300,-20 L250,20 L50,20 Z"/><path d="M150,-30 L150,-260 L260,-60 Z"/><path d="M135,-40 L135,-220 L40,-50 Z"/></g>
+ <polygon points="2300,1440 2400,1150 2500,1440"/>
+</g>
+<g id="cut" stroke="#C9A24A" stroke-width="3" stroke-dasharray="14 11" opacity=".75"></g>
+<g id="sc" fill="#EFE6D2" stroke="#EFE6D2"></g>
+</svg>
+<div class="wrap"><div class="wm" id="wm"><span class="the">THE</span><span class="slice" id="sl"><span class="a">CLIPPED</span><span class="b">CLIPPED</span></span><span class="his">HISTORY</span></div>
+<div class="tag"><i></i><span>TRUE STORIES FROM HISTORY</span><i></i></div></div>
+</div>
+<script>
+document.fonts.ready.then(()=>{
+ const r=document.getElementById('sl').getBoundingClientRect(),w=document.getElementById('wm').getBoundingClientRect();
+ const yL=r.top+r.height*.58, yR=r.top+r.height*.47, slope=(yR-yL)/r.width;
+ const yAt=x=>yL+(x-r.left)*slope;
+ const L=w.left-35, R=w.right+30;
+ document.getElementById('cut').innerHTML=`<line x1="0" y1="${yAt(0)}" x2="${L-70}" y2="${yAt(L-70)}"/><line x1="${R}" y1="${yAt(R)}" x2="2560" y2="${yAt(2560)}"/>`;
+ const sx=w.left-75,sy=yAt(sx),ang=Math.atan(slope)*180/Math.PI;
+ document.getElementById('sc').innerHTML=`<g transform="translate(${sx},${sy}) rotate(${ang}) scale(1.1)"><circle cx="-34" cy="-14" r="11" fill="none" stroke-width="5"/><circle cx="-34" cy="14" r="11" fill="none" stroke-width="5"/><path d="M-25,-7 L42,7 L42,4 Z M-25,7 L42,-7 L42,-4 Z" stroke-width="5" stroke-linejoin="round"/></g>`;
+ document.body.dataset.ready=1;
+});
+</script></body></html>
