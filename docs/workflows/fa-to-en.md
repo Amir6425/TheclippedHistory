@@ -81,5 +81,6 @@
    - بعد تیتراژ پایانی:
      - یوتیوب: `videos/endings/subscribe-youtube-en-v3.mp4`؛
      - اینستاگرام: `videos/endings/follow-insta-en-v2.mp4`.
+     - فقط همین دو فایل؛ نسخه‌های قدیمی واترمارک قدیمی دارند و هرگز استفاده نشوند.
    - واترمارک `watermark-s-white.png`، شفافیت ۰.۴۵، عرض ۲۰۰، left 56 / top 124.
 8. **ارسال:** ویدیو را بفرست. بعد از تأیید کاربر، در `videos/` commit کن.
