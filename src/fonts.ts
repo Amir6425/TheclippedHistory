@@ -8,6 +8,8 @@ export const FONT_NUM = "Lalezar";
 const fonts: [string, string][] = [
   [FONT_TEXT, "fonts/Vazirmatn-SemiBold.ttf"],
   [FONT_NUM, "fonts/Lalezar-Regular.ttf"],
+  ["Oswald", "fonts/Oswald-Bold.ttf"],
+  ["Special Elite", "fonts/SpecialElite-Regular.ttf"],
 ];
 
 const handle = delayRender("Loading fonts");

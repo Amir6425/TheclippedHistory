@@ -1,6 +1,7 @@
 import "./index.css";
 import "./fonts";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
+import { EnCover, erdoganCover, putinCover } from "./covers/EnCover";
 import { Demo, demoSchema } from "./demo/Demo";
 
 // Every video = one <Composition>. Add yours below (import it, give it an id, size, fps and length).
@@ -12,6 +13,9 @@ export const RemotionRoot: React.FC = () => (
     {/* Same scene, horizontal 1920x1080 (YouTube) */}
     <Composition id="Demo-Wide" component={Demo} width={1920} height={1080} fps={30} durationInFrames={240}
       defaultProps={demoSchema} />
+    {/* English covers (stills) */}
+    <Still id="Putin-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={putinCover} />
+    <Still id="Erdogan-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={erdoganCover} />
     {/* your videos */}
   </>
 );
