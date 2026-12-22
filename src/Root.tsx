@@ -2,6 +2,7 @@ import "./index.css";
 import "./fonts";
 import { Composition, Still } from "remotion";
 import { EnCover, erdoganCover, putinCover } from "./covers/EnCover";
+import { BinLadenCastSheet } from "./en-binladen/CastSheet";
 import { Demo, demoSchema } from "./demo/Demo";
 
 // Every video = one <Composition>. Add yours below (import it, give it an id, size, fps and length).
@@ -16,6 +17,9 @@ export const RemotionRoot: React.FC = () => (
     {/* English covers (stills) */}
     <Still id="Putin-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={putinCover} />
     <Still id="Erdogan-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={erdoganCover} />
+    {/* Bin Laden (English) */}
+    <Still id="BinLaden-EN-Cast" component={BinLadenCastSheet} width={1800} height={1960} defaultProps={{ version: "en" as const }} />
+    <Still id="BinLaden-FA-Cast" component={BinLadenCastSheet} width={1800} height={1960} defaultProps={{ version: "fa" as const }} />
     {/* your videos */}
   </>
 );
