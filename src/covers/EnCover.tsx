@@ -77,3 +77,13 @@ export const binladenCover: EnCoverProps = {
   ],
   sub: "ABBOTTABAD, 2011",
 };
+
+export const ceausescuCover: EnCoverProps = {
+  frame: "cover-frames/ceausescu-en.jpg", cropTop: 230, placeAt: 760, bgTop: "#1a1416", bgBottom: "#3a1e22",
+  stars: false, titleTop: 250,
+  lines: [
+    { text: "All-Powerful…", size: 120, color: "white" },
+    { text: "Dead in 4 Days", size: 156, color: "yellow" },
+  ],
+  sub: "BUCHAREST, 1989",
+};
