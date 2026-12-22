@@ -1,0 +1,97 @@
+import React from "react";
+import { AbsoluteFill } from "remotion";
+import { BinLaden } from "../en-binladen/cast";
+import { Ceausescu, RomaniaFlag } from "../en-ceausescu/cast";
+import { Hitler } from "../en-hitler/cast";
+import { Flames, Painting, Reichstag, WCDefs } from "../en-hitler/props";
+
+// The house split cover (as on the Persian covers): 1080x1920, diagonal split with a gold line, warm glow in the middle,
+// two big characters (then / now), a two-line title (white, then big yellow, thick black outline) and a red label.
+// English: Oswald, upper case. Everything that matters sits inside the 4:5 grid crop (y 285–1635).
+export const SplitCoverEN: React.FC<{
+  id: string; left: [string, string, string]; right: [string, string, string]; target?: "left" | "right";
+  title: [string, string]; sizes?: [number, number]; label: string; back?: React.ReactNode; charLeft: React.ReactNode; charRight: React.ReactNode;
+}> = ({ id, left, right, target, title, sizes = [104, 140], label, back, charLeft, charRight }) => (
+  <AbsoluteFill style={{ background: "#120c0a", overflow: "hidden" }}>
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <linearGradient id={`${id}L`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={left[0]} /><stop offset="0.55" stopColor={left[1]} /><stop offset="1" stopColor={left[2]} /></linearGradient>
+        <linearGradient id={`${id}R`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={right[0]} /><stop offset="0.55" stopColor={right[1]} /><stop offset="1" stopColor={right[2]} /></linearGradient>
+        <radialGradient id={`${id}G`} cx="540" cy="1050" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff2c8" stopOpacity="0.45" /><stop offset="1" stopColor="#fff2c8" stopOpacity="0" /></radialGradient>
+        <clipPath id={`${id}cl`}><path d="M 0 0 L 640 0 L 440 1920 L 0 1920 Z" /></clipPath>
+        <clipPath id={`${id}cr`}><path d="M 640 0 L 1080 0 L 1080 1920 L 440 1920 Z" /></clipPath>
+      </defs>
+      <rect width={1080} height={1920} fill={`url(#${id}L)`} />
+      <path d="M 640 0 L 1080 0 L 1080 1920 L 440 1920 Z" fill={`url(#${id}R)`} />
+      {back}
+      <rect width={1080} height={1920} fill={`url(#${id}G)`} />
+      {target && (
+        <g transform={`translate(${target === "left" ? 290 : 800} 1060)`} fill="none" stroke="#e2372b" opacity={0.8}>
+          <circle r={300} strokeWidth={10} /><circle r={200} strokeWidth={8} />
+          <path d="M -360 0 H -230 M 230 0 H 360 M 0 -360 V -230 M 0 230 V 360" strokeWidth={10} />
+        </g>
+      )}
+      {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={(i * 263) % 1080} cy={300 + ((i * 397) % 1500)} r={2 + (i % 4)} fill="#fff" opacity={0.18} />)}
+    </svg>
+    {charLeft}
+    {charRight}
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <path d="M 640 0 L 440 1920" stroke="#ffd36a" strokeWidth={10} opacity={0.95} />
+    </svg>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 78%, rgba(0,0,0,0.6) 100%)" }} />
+    <div style={{ position: "absolute", top: 320, left: 0, right: 0, textAlign: "center", fontFamily: "Oswald", fontWeight: 700, textTransform: "uppercase",
+      WebkitTextStroke: "16px #000", paintOrder: "stroke fill", lineHeight: 1.08, textShadow: "0 10px 0 rgba(0,0,0,0.45)" }}>
+      <div style={{ fontSize: sizes[0], color: "#fff" }}>{title[0]}</div>
+      <div style={{ fontSize: sizes[1], color: "#ffcc33" }}>{title[1]}</div>
+    </div>
+    <div style={{ position: "absolute", bottom: 330, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+      <div style={{ fontFamily: "Oswald", fontWeight: 700, fontSize: 52, color: "#fff", background: "#e2372b", padding: "4px 36px", borderRadius: 18, border: "5px solid #000", letterSpacing: 2 }}>{label}</div>
+    </div>
+  </AbsoluteFill>
+);
+
+const ch = (x: number, top: number, h: number, el: React.ReactNode) => <div style={{ position: "absolute", left: x - h / 4, top }}>{el}</div>;
+
+// Hitler: the would-be painter in warm Vienna light | the dictator under a burning sky over the Reichstag
+export const HitlerSplitCover: React.FC = () => (
+  <SplitCoverEN id="hc" left={["#6a4a2e", "#c8945a", "#f2d6a0"]} right={["#140404", "#7a1a0c", "#e0501a"]}
+    title={["Wanted to Paint…", "Burned the World"]} sizes={[100, 118]} label="ADOLF HITLER · 1889–1945"
+    back={<g>
+      <WCDefs />
+      <g clipPath="url(#hccr)">
+        <g opacity={0.55}><Reichstag x={830} y={1380} s={0.75} ruin={0.6} night /></g>
+        <Flames x={440} y={1640} w={700} h={260} t={0.4} />
+        {Array.from({ length: 36 }, (_, i) => <circle key={i} cx={600 + ((i * 131) % 480)} cy={300 + ((i * 397) % 1400)} r={3 + (i % 3)} fill="#ffb03a" opacity={0.6} />)}
+      </g>
+      <g clipPath="url(#hccl)">
+        <Painting x={230} y={760} w={300} kind="karlskirche" frame="gold" rot={-7} />
+        <path d="M 140 900 L 80 1620 M 330 900 L 400 1620" stroke="#6a4a2a" strokeWidth={16} />
+      </g>
+    </g>}
+    charLeft={ch(250, 880, 1180, <Hitler variant="young" look={0.6} height={1180} />)}
+    charRight={ch(800, 800, 1300, <Hitler variant="leader" mood="angry" cap look={-0.6} height={1300} />)}
+  />
+);
+
+// Ceaușescu: all-powerful under the flag | four days later, at the trial in the snow
+export const CeausescuSplitCover: React.FC = () => (
+  <SplitCoverEN id="cc" left={["#3a0a0e", "#8a1a1e", "#d8584a"]} right={["#0a1220", "#24344e", "#8a9cb4"]}
+    title={["All-Powerful…", "Dead in 4 Days"]} sizes={[110, 140]} label="ROMANIA, DECEMBER 1989"
+    back={<g>
+      <g clipPath="url(#cccl)"><g transform="translate(40 640)"><RomaniaFlag w={440} t={0.3} /></g></g>
+      <g clipPath="url(#cccr)">{Array.from({ length: 70 }, (_, i) => <circle key={i} cx={460 + ((i * 97) % 620)} cy={260 + ((i * 271) % 1500)} r={3 + (i % 4)} fill="#fff" opacity={0.75} />)}</g>
+    </g>}
+    charLeft={ch(260, 820, 1250, <Ceausescu variant="leader" mood="smile" look={0.5} height={1250} />)}
+    charRight={ch(800, 820, 1250, <Ceausescu variant="trial" mood="scared" look={-0.5} height={1250} />)}
+  />
+);
+
+// Bin Laden: the young student in warm sand | the hunted leader in the cold night, inside the target
+export const BinLadenSplitCover: React.FC = () => (
+  <SplitCoverEN id="bc" left={["#5a3a1e", "#c08a4a", "#ecd09a"]} right={["#060c14", "#16283a", "#3a5a6a"]} target="right"
+    title={["The World's", "Most Wanted"]} sizes={[112, 150]} label="ABBOTTABAD, 2011"
+    back={<g clipPath="url(#bccr)">{Array.from({ length: 40 }, (_, i) => <circle key={i} cx={460 + ((i * 97) % 620)} cy={260 + ((i * 271) % 900)} r={2 + (i % 3)} fill="#fff" opacity={0.8} />)}</g>}
+    charLeft={ch(260, 860, 1200, <BinLaden variant="student" mood="smile" look={0.5} height={1200} />)}
+    charRight={ch(800, 800, 1300, <BinLaden variant="leader" mood="stern" look={-0.5} height={1300} />)}
+  />
+);

@@ -4,6 +4,7 @@ import { Composition, Still } from "remotion";
 import { binladenCover, ceausescuCover, EnCover, erdoganCover, hitlerCover, putinCover } from "./covers/EnCover";
 import { BinLadenCastSheet } from "./en-binladen/CastSheet";
 import { CeausescuCastSheet } from "./en-ceausescu/CastSheet";
+import { BinLadenSplitCover, CeausescuSplitCover, HitlerSplitCover } from "./covers/SplitCoverEN";
 import { HitlerCastSheet } from "./en-hitler/CastSheet";
 import { HITLER_FRAMES, HitlerEN } from "./en-hitler/Video";
 import { CEAU_FRAMES, CeausescuEN } from "./en-ceausescu/Video";
@@ -24,6 +25,9 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Erdogan-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={erdoganCover} />
     <Still id="BinLaden-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={binladenCover} />
     <Still id="Ceausescu-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={ceausescuCover} />
+    <Still id="Hitler-EN-SplitCover" component={HitlerSplitCover} width={1080} height={1920} />
+    <Still id="Ceausescu-EN-SplitCover" component={CeausescuSplitCover} width={1080} height={1920} />
+    <Still id="BinLaden-EN-SplitCover" component={BinLadenSplitCover} width={1080} height={1920} />
     <Still id="Hitler-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={hitlerCover} />
     {/* Bin Laden (English) */}
     <Composition id="BinLaden-EN-YT" component={BinLadenEN} width={1080} height={1920} fps={30} durationInFrames={BL_FRAMES} defaultProps={{ withAudio: true }} />
