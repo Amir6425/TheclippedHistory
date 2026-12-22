@@ -87,3 +87,13 @@ export const ceausescuCover: EnCoverProps = {
   ],
   sub: "BUCHAREST, 1989",
 };
+
+export const hitlerCover: EnCoverProps = {
+  frame: "cover-frames/hitler-en.jpg", cropTop: 360, placeAt: 700, bgTop: "#1a1210", bgBottom: "#4a2414",
+  stars: false, titleTop: 240,
+  lines: [
+    { text: "The Rejected Painter", size: 100, color: "white" },
+    { text: "Who Burned the World", size: 96, color: "yellow" },
+  ],
+  sub: "1889 – 1945",
+};
