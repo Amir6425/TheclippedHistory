@@ -67,3 +67,13 @@ export const erdoganCover: EnCoverProps = {
   ],
   sub: "ISTANBUL, 1954",
 };
+
+export const binladenCover: EnCoverProps = {
+  frame: "cover-frames/binladen-en.jpg", cropTop: 380, placeAt: 720, bgTop: "#141c26", bgBottom: "#2e3a48",
+  stars: false, titleTop: 250,
+  lines: [
+    { text: "The World's", size: 112, color: "white" },
+    { text: "Most Wanted", size: 176, color: "yellow" },
+  ],
+  sub: "ABBOTTABAD, 2011",
+};

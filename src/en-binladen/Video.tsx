@@ -192,7 +192,7 @@ const S1: React.FC = () => {
           </Poster>
           <circle cx={540} cy={432} r={16} fill="#c4161c" stroke={INK} strokeWidth={4} />
         </g>
-        <Badge x={790} y={1430} k={pop(t, ws(2))} text="10 YEARS ON THE RUN" rot={-6} s={62} />
+        <Badge x={640} y={1430} k={pop(t, ws(2))} text="10 YEARS ON THE RUN" rot={-6} s={58} />
       </Cam>
       {/* the searchlight sweeping over the wall */}
       <ellipse cx={540 + beam} cy={900} rx={330} ry={420} fill="#fff6d0" opacity={0.12} />
@@ -287,9 +287,9 @@ const S3: React.FC = () => {
         <g opacity={fade(t, a + 0.25, a + 0.55)}>
           <rect x={445} y={880} width={200} height={70} rx={16} fill="#ffcc33" stroke={INK} strokeWidth={5} />
           <Txt x={545} y={930} s={46}>OSAMA</Txt>
-          <rect x={660} y={560} width={260} height={70} rx={16} fill="#fff" stroke={INK} strokeWidth={5} />
+          <rect x={640} y={560} width={300} height={70} rx={16} fill="#fff" stroke={INK} strokeWidth={5} />
           <Txt x={790} y={608} s={38}>MOTHER: SYRIAN</Txt>
-          <rect x={160} y={540} width={280} height={70} rx={16} fill="#fff" stroke={INK} strokeWidth={5} />
+          <rect x={130} y={540} width={340} height={70} rx={16} fill="#fff" stroke={INK} strokeWidth={5} />
           <Txt x={300} y={588} s={38}>FATHER: BILLIONAIRE</Txt>
         </g>
       </g>
@@ -1346,10 +1346,10 @@ const Captions: React.FC = () => {
   );
 };
 
-export const BinLadenEN: React.FC<{ withAudio: boolean }> = ({ withAudio }) => (
+export const BinLadenEN: React.FC<{ withAudio: boolean; noCaptions?: boolean }> = ({ withAudio, noCaptions }) => (
   <AbsoluteFill style={{ background: "#000" }}>
     {SCENES.map(([a, b, C], i) => <Sequence key={i} from={fr(a)} durationInFrames={fr(b) - fr(a)}><SceneStart.Provider value={fr(a) / FPS}><C /></SceneStart.Provider></Sequence>)}
-    <Captions />
+    {!noCaptions && <Captions />}
     {withAudio && <Audio src={staticFile("vo-en-binladen/binladen-en-narration.mp3")} />}
   </AbsoluteFill>
 );
