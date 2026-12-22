@@ -4,6 +4,7 @@ import { Composition, Still } from "remotion";
 import { binladenCover, EnCover, erdoganCover, putinCover } from "./covers/EnCover";
 import { BinLadenCastSheet } from "./en-binladen/CastSheet";
 import { CeausescuCastSheet } from "./en-ceausescu/CastSheet";
+import { CEAU_FRAMES, CeausescuEN } from "./en-ceausescu/Video";
 import { BinLadenEN, BL_FRAMES } from "./en-binladen/Video";
 import { Demo, demoSchema } from "./demo/Demo";
 
@@ -23,6 +24,7 @@ export const RemotionRoot: React.FC = () => (
     {/* Bin Laden (English) */}
     <Composition id="BinLaden-EN-YT" component={BinLadenEN} width={1080} height={1920} fps={30} durationInFrames={BL_FRAMES} defaultProps={{ withAudio: true }} />
     <Still id="BinLaden-EN-Cast" component={BinLadenCastSheet} width={1800} height={1960} defaultProps={{ version: "en" as const }} />
+    <Composition id="Ceausescu-EN-YT" component={CeausescuEN} width={1080} height={1920} fps={30} durationInFrames={CEAU_FRAMES} defaultProps={{ withAudio: true }} />
     <Still id="Ceausescu-EN-Cast" component={CeausescuCastSheet} width={1800} height={1960} defaultProps={{ version: "en" as const }} />
     <Still id="Ceausescu-FA-Cast" component={CeausescuCastSheet} width={1800} height={1960} defaultProps={{ version: "fa" as const }} />
     <Still id="BinLaden-FA-Cast" component={BinLadenCastSheet} width={1800} height={1960} defaultProps={{ version: "fa" as const }} />
