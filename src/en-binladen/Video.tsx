@@ -1308,17 +1308,16 @@ const SCENE_LIST: [number, React.FC][] = [
 ];
 const SCENES: [number, number, React.FC][] = SCENE_LIST.map(([i, C], k) => [cut(i), k + 1 < SCENE_LIST.length ? cut(SCENE_LIST[k + 1][0]) : BL_END, C]);
 
-// ── captions (our English style): up to 3 words, the longest in yellow #ffcc33, Oswald with a black outline, paddingBottom 300
-type Chunk = { a: number; b: number; words: string[]; key: number };
+// ── captions (our English style): up to 3 words; the word the narrator is saying right now is yellow #ffcc33
+//    (karaoke), the rest white; Oswald with a black outline, paddingBottom 300
+type Chunk = { a: number; b: number; words: string[]; starts: number[] };
 const mkChunks = (): Chunk[] => {
   const out: Chunk[] = [];
   let cur: [number, number, string][] = [];
-  const clean = (w: string) => w.replace(/[^A-Za-z0-9]/g, "");
   const flush = () => {
     if (!cur.length) return;
     const words = cur.map((w) => w[2]);
-    const key = words.reduce((k, w, i) => (clean(w).length > clean(words[k]).length ? i : k), 0);
-    out.push({ a: cur[0][0], b: cur[cur.length - 1][1], words, key });
+    out.push({ a: cur[0][0], b: cur[cur.length - 1][1], words, starts: cur.map((w) => w[0]) });
     cur = [];
   };
   for (const w of WORDS) {
@@ -1336,11 +1335,13 @@ const Captions: React.FC = () => {
   const c = CHUNKS.find((k) => t >= k.a && t < k.b);
   if (!c) return null;
   const pop2 = interpolate(t - c.a, [0, 0.12], [0.86, 1], { extrapolateRight: "clamp" });
+  // the word being spoken: the last one whose start has passed (it stays lit through the short gap to the next)
+  const now = c.starts.reduce((k, st, i) => (t >= st - 0.03 ? i : k), 0);
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 300 }}>
       <div style={{ fontFamily: "Oswald", fontWeight: 700, fontSize: 70, lineHeight: 1.2, textAlign: "center", padding: "0 90px", whiteSpace: "nowrap", transform: `scale(${pop2})`,
         WebkitTextStroke: "9px #000", paintOrder: "stroke fill", textShadow: "0 5px 0 rgba(0,0,0,0.4)" }}>
-        {c.words.map((w, i) => <span key={i} style={{ color: i === c.key ? "#ffcc33" : "#ffffff" }}>{show(w)}{i < c.words.length - 1 ? " " : ""}</span>)}
+        {c.words.map((w, i) => <span key={i} style={{ color: i === now ? "#ffcc33" : "#ffffff" }}>{show(w)}{i < c.words.length - 1 ? " " : ""}</span>)}
       </div>
     </AbsoluteFill>
   );
