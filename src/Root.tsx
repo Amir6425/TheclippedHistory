@@ -5,6 +5,7 @@ import { binladenCover, ceausescuCover, EnCover, erdoganCover, putinCover } from
 import { BinLadenCastSheet } from "./en-binladen/CastSheet";
 import { CeausescuCastSheet } from "./en-ceausescu/CastSheet";
 import { HitlerCastSheet } from "./en-hitler/CastSheet";
+import { HITLER_FRAMES, HitlerEN } from "./en-hitler/Video";
 import { CEAU_FRAMES, CeausescuEN } from "./en-ceausescu/Video";
 import { BinLadenEN, BL_FRAMES } from "./en-binladen/Video";
 import { Demo, demoSchema } from "./demo/Demo";
@@ -27,6 +28,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BinLaden-EN-YT" component={BinLadenEN} width={1080} height={1920} fps={30} durationInFrames={BL_FRAMES} defaultProps={{ withAudio: true }} />
     <Still id="BinLaden-EN-Cast" component={BinLadenCastSheet} width={1800} height={1960} defaultProps={{ version: "en" as const }} />
     <Composition id="Ceausescu-EN-YT" component={CeausescuEN} width={1080} height={1920} fps={30} durationInFrames={CEAU_FRAMES} defaultProps={{ withAudio: true }} />
+    <Composition id="Hitler-EN-YT" component={HitlerEN} width={1080} height={1920} fps={30} durationInFrames={HITLER_FRAMES} defaultProps={{ withAudio: true }} />
     <Still id="Hitler-EN-Cast" component={HitlerCastSheet} width={1800} height={1960} defaultProps={{ version: "en" as const }} />
     <Still id="Hitler-FA-Cast" component={HitlerCastSheet} width={1800} height={1960} defaultProps={{ version: "fa" as const }} />
     <Still id="Ceausescu-EN-Cast" component={CeausescuCastSheet} width={1800} height={1960} defaultProps={{ version: "en" as const }} />
