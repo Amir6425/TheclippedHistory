@@ -60,7 +60,10 @@ const cut = (i: number) => {
   return j === 0 ? 0 : Math.max(WORDS[j - 1][1] + 0.05, WORDS[j][0] - 0.03);
 };
 // the picture stops where "Subscribe…" starts: the YouTube ending card (videos/endings/subscribe-youtube-en-v3.mp4) follows
-export const BL_END = cut(241);
+// end just before the narrator's "Subscribe" (found by text, not by the Persian index: that mapping landed on "more"
+// and let "Subscribe for…" leak in before the Instagram card); check the gap with silencedetect after each new voice
+const SUB = WORDS.findIndex((w) => w[2].startsWith("Subscribe"));
+export const BL_END = WORDS[SUB][0] - 0.03;
 export const BL_FRAMES = Math.round(BL_END * FPS);
 const fr = (t: number) => Math.min(BL_FRAMES, Math.round(t * FPS));
 const SceneStart = React.createContext(0);

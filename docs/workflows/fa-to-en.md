@@ -87,6 +87,7 @@
 7. **رندر:**
    - رندر تکه‌ای (`tools/render-chunks.mjs`، `--muted`)؛
    - روی آن صدا با apad/atrim؛
+   - نقطه‌ی پایان تصویر: ۰.۰۳ ثانیه قبل از کلمه‌ی «Subscribe» (با پیدا کردن خود کلمه در `words.ts`، نه با ایندکس فارسی). بعد با silencedetect چک کن که بعد از این نقطه هیچ صدایی از «Subscribe…» نمانده، وگرنه قبل از تیتراژ اینستاگرام شنیده می‌شود؛
    - بعد تیتراژ پایانی:
      - یوتیوب: `videos/endings/subscribe-youtube-en-v3.mp4`؛
      - اینستاگرام: `videos/endings/follow-insta-en-v2.mp4`.
