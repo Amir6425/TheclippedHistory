@@ -68,6 +68,7 @@
 ## مراحل
 
 1. **متن:** سناریوی فارسی (`docs/scripts/*.txt` در MajaraStory) را کامل و روان به انگلیسی ترجمه کن.
+   - متنی که برای تأیید می‌فرستی **از همان اول تگ‌های حالت ElevenLabs** را داشته باشد (مثل `[curious]`، `[tense]`، `[sad]`، `[softly]`، `[pause]`) تا لحن یکنواخت نباشد و صدا فقط یک بار ساخته شود. تگ‌ها معتدل باشند (`[dramatically]` زیادی است).
 2. **صدا:**
    - ElevenLabs، صدای Christian (`KMLpM4tgKxYUlv81Ue0p`)، مدل eleven_v4، فقط ۱ نسخه.
    - جمله‌ی آخرِ فدایی «This was only the beginning.» ساخته و بعد بریده شود.
