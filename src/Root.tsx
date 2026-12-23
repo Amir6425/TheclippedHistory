@@ -9,6 +9,7 @@ import { HitlerPainterCover } from "./covers/HitlerPainterCover";
 import { binladenQuestion, ceausescuQuestion, EndQuestion } from "./covers/EndQuestion";
 import { HitlerCastSheet } from "./en-hitler/CastSheet";
 import { AtaturkCastSheet } from "./en-ataturk/CastSheet";
+import { ATA_FRAMES, AtaturkEN } from "./en-ataturk/Video";
 import { HITLER_FRAMES, HitlerEN } from "./en-hitler/Video";
 import { CEAU_FRAMES, CeausescuEN } from "./en-ceausescu/Video";
 import { BinLadenEN, BL_FRAMES } from "./en-binladen/Video";
@@ -44,6 +45,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Hitler-FA-Cast" component={HitlerCastSheet} width={1800} height={1960} defaultProps={{ version: "fa" as const }} />
     <Still id="Ceausescu-EN-Cast" component={CeausescuCastSheet} width={1800} height={1960} defaultProps={{ version: "en" as const }} />
     <Still id="Ceausescu-FA-Cast" component={CeausescuCastSheet} width={1800} height={1960} defaultProps={{ version: "fa" as const }} />
+    <Composition id="Ataturk-EN-YT" component={AtaturkEN} width={1080} height={1920} fps={30} durationInFrames={ATA_FRAMES} defaultProps={{ withAudio: true }} />
     <Still id="Ataturk-EN-Cast" component={AtaturkCastSheet} width={1800} height={1960} defaultProps={{ version: "en" as const }} />
     <Still id="Ataturk-FA-Cast" component={AtaturkCastSheet} width={1800} height={1960} defaultProps={{ version: "fa" as const }} />
     <Still id="BinLaden-FA-Cast" component={BinLadenCastSheet} width={1800} height={1960} defaultProps={{ version: "fa" as const }} />
