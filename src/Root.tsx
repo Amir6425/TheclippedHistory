@@ -6,6 +6,7 @@ import { BinLadenCastSheet } from "./en-binladen/CastSheet";
 import { CeausescuCastSheet } from "./en-ceausescu/CastSheet";
 import { BinLadenSplitCover, CeausescuSplitCover, HitlerSplitCover } from "./covers/SplitCoverEN";
 import { HitlerPainterCover } from "./covers/HitlerPainterCover";
+import { binladenQuestion, ceausescuQuestion, EndQuestion } from "./covers/EndQuestion";
 import { HitlerCastSheet } from "./en-hitler/CastSheet";
 import { HITLER_FRAMES, HitlerEN } from "./en-hitler/Video";
 import { CEAU_FRAMES, CeausescuEN } from "./en-ceausescu/Video";
@@ -26,6 +27,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Erdogan-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={erdoganCover} />
     <Still id="BinLaden-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={binladenCover} />
     <Still id="Ceausescu-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={ceausescuCover} />
+    <Still id="BinLaden-EN-EndQ" component={EndQuestion} width={1080} height={1920} defaultProps={binladenQuestion} />
+    <Still id="Ceausescu-EN-EndQ" component={EndQuestion} width={1080} height={1920} defaultProps={ceausescuQuestion} />
     <Still id="Hitler-EN-PainterCover" component={HitlerPainterCover} width={1080} height={1920} />
     <Still id="Hitler-EN-SplitCover" component={HitlerSplitCover} width={1080} height={1920} />
     <Still id="Ceausescu-EN-SplitCover" component={CeausescuSplitCover} width={1080} height={1920} />
