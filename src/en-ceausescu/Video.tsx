@@ -24,7 +24,7 @@ const FPS = 30;
 const O = (i: number) => (i >= 79 ? i + 1 : i);
 // Persian word (as numbered in V05's words.ts) → English word index
 // prettier-ignore
-const FA2EN: number[] = [
+const FA2EN_V1: number[] = [
   0, 2, 3, 4, 4, 4, 5, 5, 7, 8, 9, 10, 10,                         // Ceaușescu: a dictator who, minutes before his fall, still felt all-powerful.
   11, 11, 12, 13, 14, 16, 16,                                      // Four days later… he was dead.
   17, 20, 23, 21, 22, 23, 26, 31, 30, 31,                          // He came from a poor peasant family; as a teenager, he was a shoemaker's apprentice.
@@ -50,6 +50,10 @@ const FA2EN: number[] = [
   299, 301, 303, 304, 306, 307, 305, 308, 310, 311, 313, 315, 317, 318, 321, 321, 322, 324, 319, 320, // The man who for 24 years … those very people.
   325, 328, 328, 328, 328, 329, 329, 329, 325, 325,                // Subscribe for more history stories.
 ];
+// v2 hook (Dec 2026): "One hundred thousand people came to cheer Ceaușescu. Four days later — he was shot." replaces the first two sentences (17 → 14 words).
+// Scene 1's beats point at the new hook words; every later word shifts by the difference in word count.
+const HOOK_FA = [0, 1, 2, 3, 3, 4, 5, 5, 6, 1, 7, 7, 7, 8, 8, 9, 10, 11, 12, 13];
+const FA2EN: number[] = FA2EN_V1.map((j, i) => (i < HOOK_FA.length ? HOOK_FA[i] : j - 17 + 14));
 const EN = (i: number) => WORDS[FA2EN[O(i)]];
 const ws = (i: number) => EN(i)[0];
 // a scene cut before (Persian) word i: just before the matching English word, after the previous English word ends
@@ -254,7 +258,7 @@ const S1: React.FC = () => {
       </Stage>
       <Grade />
       <Stage id="s1b">
-        <Badge x={540} y={330} k={pop(t, ws(9))} text="STILL ALL-POWERFUL" bg="#2a3a5a" s={58} rot={-3} />
+        <Badge x={540} y={330} k={pop(t, ws(9))} text="100,000 PEOPLE" bg="#2a3a5a" s={58} rot={-3} />
         <g opacity={fade(t, freeze, freeze + 0.15)}>
           <CalPage x={300} y={560} s={0.8} day="21" month="DECEMBER" rot={-6} red={false} />
           <g transform={`translate(0 ${lerp(t, ws(14), ws(16), 0, 0)})`}><CalPage x={760} y={600} s={pop(t, ws(15), 0.4)} day="25" month="DECEMBER" rot={5} red /></g>

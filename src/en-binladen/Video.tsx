@@ -16,7 +16,7 @@ const W = 1080, H = 1920;
 const FPS = 30;
 // Persian word index → English word index (the English word that carries the same meaning / beat)
 // prettier-ignore
-const FA2EN: number[] = [
+const FA2EN_V1: number[] = [
   0, 2, 10, 11, 6, 8, 5, 11,                         // Osama bin Laden was the world's most wanted fugitive for ten years.
   12, 17, 20, 19, 18, 20,                            // He was the son of a Saudi construction billionaire,
   21, 22, 25, 25, 26, 26,                            // one of his father's fifty-plus children.
@@ -47,6 +47,10 @@ const FA2EN: number[] = [
   241, 243, 252, 253, 245, 248, 250, 247, 244, 244, 254, 257, 258, 260, 256, 256, // The man who ran … was given away by a single courier.
   261, 262, 263, 264, 265, 265, 265, 265, 265, 265,  // Subscribe for more history stories.
 ];
+// v2 hook (Dec 2026): "Osama bin Laden: twenty-five million dollars on his head — and he was hiding next to an army academy." replaces the first sentence (12 → 18 words).
+// Scene 1's beats point at the new hook words; every later word shifts by the difference in word count.
+const HOOK_FA = [0, 1, 12, 14, 4, 5, 8, 17];
+const FA2EN: number[] = FA2EN_V1.map((j, i) => (i < HOOK_FA.length ? HOOK_FA[i] : j - 12 + 18));
 const EN = (i: number) => WORDS[FA2EN[i]];
 const ws = (i: number) => EN(i)[0];
 const we = (i: number) => EN(i)[1];
@@ -192,7 +196,7 @@ const S1: React.FC = () => {
           </Poster>
           <circle cx={540} cy={432} r={16} fill="#c4161c" stroke={INK} strokeWidth={4} />
         </g>
-        <Badge x={640} y={1430} k={pop(t, ws(2))} text="10 YEARS ON THE RUN" rot={-6} s={58} />
+        <Badge x={640} y={1430} k={pop(t, ws(2))} text="HIDING IN PLAIN SIGHT" rot={-6} s={58} />
       </Cam>
       {/* the searchlight sweeping over the wall */}
       <ellipse cx={540 + beam} cy={900} rx={330} ry={420} fill="#fff6d0" opacity={0.12} />
