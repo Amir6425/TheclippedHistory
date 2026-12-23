@@ -3,6 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { BinLaden } from "../en-binladen/cast";
 import { Ceausescu, RomaniaFlag } from "../en-ceausescu/cast";
 import { Hitler } from "../en-hitler/cast";
+import { Kemal, Sultan, TRFlag } from "../en-ataturk/cast";
 import { Flames, Painting, Reichstag, WCDefs } from "../en-hitler/props";
 
 // The house split cover (as on the Persian covers): 1080x1920, diagonal split with a gold line, warm glow in the middle,
@@ -97,5 +98,24 @@ export const BinLadenSplitCover: React.FC = () => (
     back={<g clipPath="url(#bccr)">{Array.from({ length: 40 }, (_, i) => <circle key={i} cx={460 + ((i * 97) % 620)} cy={260 + ((i * 271) % 900)} r={2 + (i % 3)} fill="#fff" opacity={0.8} />)}</g>}
     charLeft={ch(260, 860, 1200, <BinLaden variant="student" mood="smile" look={0.5} height={1200} />)}
     charRight={ch(800, 800, 1300, <BinLaden variant="leader" mood="stern" look={-0.5} height={1300} />)}
+  />
+);
+
+// Atatürk: the last Sultan of a 600-year empire on his gold throne | the soldier in the kalpak under the new flag at dawn
+export const AtaturkSplitCover: React.FC = () => (
+  <SplitCoverEN id="ac" left={["#3a0a0c", "#7a1a1a", "#c8903a"]} right={["#2a1a3a", "#c85a2a", "#f8c87a"]}
+    title={["A 600-Year Empire…", "Ended by One Man"]} sizes={[96, 124]} label="MUSTAFA KEMAL ATATÜRK"
+    back={<g>
+      <g clipPath="url(#accl)">
+        <g transform="translate(250 1560)">
+          <path d="M -230 0 V -420 Q -230 -720 0 -770 Q 230 -720 230 -420 V 0 Z" fill="#c8a040" stroke="#1d1512" strokeWidth={8} />
+          <path d="M -170 0 V -400 Q -170 -640 0 -680 Q 170 -640 170 -400 V 0 Z" fill="#8a1a20" stroke="#1d1512" strokeWidth={6} />
+        </g>
+        {Array.from({ length: 4 }, (_, i) => <path key={i} d={`M ${-60 + i * 190} 1620 V 760 Q ${35 + i * 190} 600 ${130 + i * 190} 760 V 1620`} fill="none" stroke="#c8a040" strokeWidth={8} opacity={0.5} />)}
+      </g>
+      <g clipPath="url(#accr)"><g transform="translate(700 620)"><TRFlag w={330} t={0.6} /></g></g>
+    </g>}
+    charLeft={ch(250, 900, 1150, <Sultan mood="scared" look={0.5} height={1150} />)}
+    charRight={ch(810, 800, 1300, <Kemal variant="kalpak" mood="stern" look={-0.5} height={1300} />)}
   />
 );
