@@ -4,6 +4,8 @@ import { BinLaden } from "../en-binladen/cast";
 import { Ceausescu, RomaniaFlag } from "../en-ceausescu/cast";
 import { Hitler } from "../en-hitler/cast";
 import { Kemal, Sultan, TRFlag } from "../en-ataturk/cast";
+import { Fidai, Sanjar } from "../en-hashashin/cast";
+import { Alamut, Khanjar } from "../en-hashashin/props";
 import { Flames, Painting, Reichstag, WCDefs } from "../en-hitler/props";
 
 // The house split cover (as on the Persian covers): 1080x1920, diagonal split with a gold line, warm glow in the middle,
@@ -117,5 +119,20 @@ export const AtaturkSplitCover: React.FC = () => (
     </g>}
     charLeft={ch(250, 900, 1150, <Sultan mood="scared" look={0.5} height={1150} />)}
     charRight={ch(810, 800, 1300, <Kemal variant="kalpak" mood="stern" look={-0.5} height={1300} />)}
+  />
+);
+
+export const HashashinSplitCover: React.FC = () => (
+  <SplitCoverEN id="hc" left={["#0a0c1e", "#2a2a4a", "#8a7aa0"]} right={["#1a0a0a", "#7a1a14", "#e87a3a"]} target="left"
+    title={["They Had No Army…", "Yet Sultans Trembled"]} sizes={[92, 98]} label="THE HASHASHIN"
+    back={<g>
+      <g clipPath="url(#hccl)">
+        {Array.from({ length: 30 }, (_, i) => <circle key={i} cx={(i * 137) % 600} cy={300 + ((i * 89) % 700)} r={2 + (i % 3)} fill="#fff" opacity={0.5} />)}
+        <circle cx={140} cy={520} r={70} fill="#f4f0d0" opacity={0.9} />
+      </g>
+      <g clipPath="url(#hccr)"><Alamut x={760} y={1050} s={0.8} night lit={0.9} t={0} /></g>
+    </g>}
+    charLeft={<>{ch(250, 900, 1150, <Sanjar mood="scared" look={0.6} height={1150} />)}<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0 }}><Khanjar x={95} y={1150} rot={180} s={1.7} glint={1} /></svg></>}
+    charRight={ch(800, 800, 1300, <Fidai mood="stern" wave={0.5} look={-0.5} height={1300} />)}
   />
 );
