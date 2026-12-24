@@ -79,9 +79,9 @@ export const HitlerSplitCover: React.FC = () => (
 );
 
 // Ceaușescu: all-powerful under the flag | four days later, at the trial in the snow
-export const CeausescuSplitCover: React.FC = () => (
+export const CeausescuSplitCover: React.FC<{ title?: [string, string]; sizes?: [number, number] }> = ({ title = ["All-Powerful…", "Dead in 4 Days"], sizes = [110, 140] }) => (
   <SplitCoverEN id="cc" left={["#5a0a10", "#b81e22", "#ee6a4a"]} right={["#0c1a34", "#2a4a78", "#9ab8dc"]}
-    title={["All-Powerful…", "Dead in 4 Days"]} sizes={[110, 140]} label="ROMANIA, DECEMBER 1989"
+    title={title} sizes={sizes} label="ROMANIA, DECEMBER 1989"
     back={<g>
       <g clipPath="url(#cccl)"><g transform="translate(40 640)"><RomaniaFlag w={440} t={0.3} /></g></g>
       <g clipPath="url(#cccr)">{Array.from({ length: 70 }, (_, i) => <circle key={i} cx={460 + ((i * 97) % 620)} cy={260 + ((i * 271) % 1500)} r={3 + (i % 4)} fill="#fff" opacity={0.75} />)}</g>
@@ -92,9 +92,9 @@ export const CeausescuSplitCover: React.FC = () => (
 );
 
 // Bin Laden: the young student in warm sand | the hunted leader in the cold night, inside the target
-export const BinLadenSplitCover: React.FC = () => (
+export const BinLadenSplitCover: React.FC<{ title?: [string, string]; sizes?: [number, number] }> = ({ title = ["The World's", "Most Wanted"], sizes = [112, 150] }) => (
   <SplitCoverEN id="bc" left={["#7a4a1e", "#dc9a48", "#f8dca0"]} right={["#08142a", "#1a3a5e", "#3e7088"]} target="right"
-    title={["The World's", "Most Wanted"]} sizes={[112, 150]} label="ABBOTTABAD, 2011"
+    title={title} sizes={sizes} label="ABBOTTABAD, 2011"
     back={<g clipPath="url(#bccr)">{Array.from({ length: 40 }, (_, i) => <circle key={i} cx={460 + ((i * 97) % 620)} cy={260 + ((i * 271) % 900)} r={2 + (i % 3)} fill="#fff" opacity={0.8} />)}</g>}
     charLeft={ch(260, 860, 1200, <BinLaden variant="student" mood="smile" look={0.5} height={1200} />)}
     charRight={ch(800, 800, 1300, <BinLaden variant="leader" mood="stern" look={-0.5} height={1300} />)}

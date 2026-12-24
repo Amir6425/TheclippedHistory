@@ -35,6 +35,8 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Hitler-EN-SplitCover" component={HitlerSplitCover} width={1080} height={1920} />
     <Still id="Ceausescu-EN-SplitCover" component={CeausescuSplitCover} width={1080} height={1920} />
     <Still id="Ataturk-EN-SplitCover" component={AtaturkSplitCover} width={1080} height={1920} />
+    <Still id="BinLaden-EN-HookCover" component={BinLadenSplitCover} width={1080} height={1920} defaultProps={{ title: ["$25 Million Bounty…", "Hiding in Plain Sight"] as [string, string], sizes: [88, 94] as [number, number] }} />
+    <Still id="Ceausescu-EN-HookCover" component={CeausescuSplitCover} width={1080} height={1920} defaultProps={{ title: ["100,000 Cheered Him…", "4 Days Later: Shot"] as [string, string], sizes: [88, 108] as [number, number] }} />
     <Still id="BinLaden-EN-SplitCover" component={BinLadenSplitCover} width={1080} height={1920} />
     <Still id="Hitler-EN-Cover" component={EnCover} width={1080} height={1920} defaultProps={hitlerCover} />
     {/* Bin Laden (English) */}
