@@ -6,6 +6,8 @@ import { Hitler } from "../en-hitler/cast";
 import { Kemal, Sultan, TRFlag } from "../en-ataturk/cast";
 import { Fidai, Sanjar } from "../en-hashashin/cast";
 import { Alamut, Khanjar } from "../en-hashashin/props";
+import { Maduro } from "../en-maduro/cast";
+import { Caracas, NYSkyline } from "../en-maduro/props";
 import { Flames, Painting, Reichstag, WCDefs } from "../en-hitler/props";
 
 // The house split cover (as on the Persian covers): 1080x1920, diagonal split with a gold line, warm glow in the middle,
@@ -134,5 +136,18 @@ export const HashashinSplitCover: React.FC = () => (
     </g>}
     charLeft={<>{ch(250, 900, 1150, <Sanjar mood="scared" look={0.6} height={1150} />)}<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0 }}><Khanjar x={95} y={1150} rot={180} s={1.7} glint={1} /></svg></>}
     charRight={ch(800, 800, 1300, <Fidai mood="stern" wave={0.5} look={-0.5} height={1300} />)}
+  />
+);
+
+// Maduro: the bus driver under the Caracas sun | the man in blackout goggles before New York at night
+export const MaduroSplitCover: React.FC = () => (
+  <SplitCoverEN id="mc" left={["#2a6ab0", "#7ab8e0", "#f8dca0"]} right={["#04060e", "#141a30", "#3a3a5a"]} target="right"
+    title={["From Bus Driver…", "To a Prison Cell"]} sizes={[100, 116]} label="NICOLÁS MADURO"
+    back={<g>
+      <g clipPath="url(#mccl)"><circle cx={120} cy={560} r={80} fill="#fff4c0" opacity={0.9} /><Caracas y={1500} /></g>
+      <g clipPath="url(#mccr)"><NYSkyline y={1500} c="#1a1e30" lit={0.6} /></g>
+    </g>}
+    charLeft={ch(270, 820, 1200, <Maduro variant="driver" mood="smile" look={0.4} height={1200} />)}
+    charRight={ch(800, 780, 1260, <Maduro variant="captured" height={1260} />)}
   />
 );

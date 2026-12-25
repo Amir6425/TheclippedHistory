@@ -4,7 +4,7 @@ import { Composition, Still } from "remotion";
 import { binladenCover, ceausescuCover, EnCover, erdoganCover, hitlerCover, putinCover } from "./covers/EnCover";
 import { BinLadenCastSheet } from "./en-binladen/CastSheet";
 import { CeausescuCastSheet } from "./en-ceausescu/CastSheet";
-import { AtaturkSplitCover, HashashinSplitCover, BinLadenSplitCover, CeausescuSplitCover, HitlerSplitCover } from "./covers/SplitCoverEN";
+import { MaduroSplitCover, AtaturkSplitCover, HashashinSplitCover, BinLadenSplitCover, CeausescuSplitCover, HitlerSplitCover } from "./covers/SplitCoverEN";
 import { HitlerPainterCover } from "./covers/HitlerPainterCover";
 import { binladenQuestion, ceausescuQuestion, EndQuestion } from "./covers/EndQuestion";
 import { HitlerCastSheet } from "./en-hitler/CastSheet";
@@ -39,6 +39,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Hitler-EN-SplitCover" component={HitlerSplitCover} width={1080} height={1920} />
     <Still id="Ceausescu-EN-SplitCover" component={CeausescuSplitCover} width={1080} height={1920} />
     <Still id="Hashashin-EN-SplitCover" component={HashashinSplitCover} width={1080} height={1920} />
+    <Still id="Maduro-EN-SplitCover" component={MaduroSplitCover} width={1080} height={1920} />
     <Still id="Ataturk-EN-SplitCover" component={AtaturkSplitCover} width={1080} height={1920} />
     <Still id="BinLaden-EN-HookCover" component={BinLadenSplitCover} width={1080} height={1920} defaultProps={{ title: ["$25 Million Bounty…", "Hiding in Plain Sight"] as [string, string], sizes: [88, 94] as [number, number] }} />
     <Still id="Ceausescu-EN-HookCover" component={CeausescuSplitCover} width={1080} height={1920} defaultProps={{ title: ["100,000 Cheered Him…", "4 Days Later: Shot"] as [string, string], sizes: [88, 108] as [number, number] }} />
