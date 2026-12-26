@@ -142,7 +142,7 @@ export const HashashinSplitCover: React.FC = () => (
 // Maduro: the bus driver under the Caracas sun | the man in blackout goggles before New York at night
 export const MaduroSplitCover: React.FC = () => (
   <SplitCoverEN id="mc" left={["#2a6ab0", "#7ab8e0", "#f8dca0"]} right={["#04060e", "#141a30", "#3a3a5a"]} target="right"
-    title={["From Bus Driver…", "To a Prison Cell"]} sizes={[100, 116]} label="NICOLÁS MADURO"
+    title={["A President…", "Taken at 2 AM"]} sizes={[110, 140]} label="NICOLÁS MADURO"
     back={<g>
       <g clipPath="url(#mccl)"><circle cx={120} cy={560} r={80} fill="#fff4c0" opacity={0.9} /><Caracas y={1500} /></g>
       <g clipPath="url(#mccr)"><NYSkyline y={1500} c="#1a1e30" lit={0.6} /></g>
