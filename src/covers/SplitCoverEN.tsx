@@ -8,6 +8,8 @@ import { Fidai, Sanjar } from "../en-hashashin/cast";
 import { Alamut, Khanjar } from "../en-hashashin/props";
 import { Maduro } from "../en-maduro/cast";
 import { Caracas, NYSkyline } from "../en-maduro/props";
+import { Napoleon } from "../en-napoleon/cast";
+import { Crown, RockIsland } from "../en-napoleon/props";
 import { Flames, Painting, Reichstag, WCDefs } from "../en-hitler/props";
 
 // The house split cover (as on the Persian covers): 1080x1920, diagonal split with a gold line, warm glow in the middle,
@@ -149,5 +151,17 @@ export const MaduroSplitCover: React.FC = () => (
     </g>}
     charLeft={ch(270, 820, 1200, <Maduro variant="driver" mood="smile" look={0.4} height={1200} />)}
     charRight={ch(800, 780, 1260, <Maduro variant="captured" height={1260} />)}
+  />
+);
+
+export const NapoleonSplitCover: React.FC = () => (
+  <SplitCoverEN id="nc" left={["#a8601a", "#e8a840", "#f8e4b0"]} right={["#04060e", "#1a2440", "#2a4a6a"]}
+    title={["Emperor of Europe…", "Died on a Rock"]} sizes={[96, 140]} label="NAPOLEON BONAPARTE"
+    back={<g>
+      <g clipPath="url(#nccl)"><g transform="translate(300 1000)" opacity={0.3}>{Array.from({ length: 16 }, (_, i) => <path key={i} d="M 0 0 L -60 -1100 L 60 -1100 Z" fill="#fff4c0" transform={`rotate(${i * 22.5})`} />)}</g><Crown x={120} y={760} s={0.8} rot={-14} glint={0.6} /></g>
+      <g clipPath="url(#nccr)"><circle cx={960} cy={720} r={55} fill="#f4efe0" opacity={0.9} /><rect x={400} y={1380} width={700} height={600} fill="#13243a" /><RockIsland x={880} y={1400} s={0.75} /></g>
+    </g>}
+    charLeft={ch(280, 760, 1260, <Napoleon variant="emperor" mood="smile" look={0.3} height={1260} />)}
+    charRight={ch(810, 820, 1160, <Napoleon variant="exile" mood="neutral" look={-0.3} height={1160} />)}
   />
 );
