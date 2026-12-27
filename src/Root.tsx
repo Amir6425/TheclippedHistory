@@ -11,6 +11,7 @@ import { HitlerCastSheet } from "./en-hitler/CastSheet";
 import { AtaturkCastSheet } from "./en-ataturk/CastSheet";
 import { HashashinCastSheet } from "./en-hashashin/CastSheet";
 import { MaduroCastSheet } from "./en-maduro/CastSheet";
+import { NapoleonCastSheet } from "./en-napoleon/CastSheet";
 import { MaduroEN, MAD_FRAMES } from "./en-maduro/Video";
 import { HashashinEN, HASH_FRAMES } from "./en-hashashin/Video";
 import { ATA_FRAMES, AtaturkEN } from "./en-ataturk/Video";
@@ -57,6 +58,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ataturk-EN-YT" component={AtaturkEN} width={1080} height={1920} fps={30} durationInFrames={ATA_FRAMES} defaultProps={{ withAudio: true }} />
     <Composition id="Hashashin-EN-YT" component={HashashinEN} width={1080} height={1920} fps={30} durationInFrames={HASH_FRAMES} defaultProps={{ withAudio: true }} />
     <Composition id="Maduro-EN-YT" component={MaduroEN} width={1080} height={1920} fps={30} durationInFrames={MAD_FRAMES} defaultProps={{ withAudio: true }} />
+    <Still id="Napoleon-EN-Cast" component={NapoleonCastSheet} width={1800} height={1960} />
     <Still id="Maduro-EN-Cast" component={MaduroCastSheet} width={1800} height={1960} defaultProps={{ version: "en" as const }} />
     <Still id="Maduro-FA-Cast" component={MaduroCastSheet} width={1800} height={1960} defaultProps={{ version: "fa" as const }} />
     <Still id="Hashashin-EN-Cast" component={HashashinCastSheet} width={1800} height={1960} defaultProps={{ version: "en" as const }} />
