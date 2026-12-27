@@ -255,7 +255,7 @@ const Musket: React.FC<{ x?: number }> = ({ x = 330 }) => (
 );
 
 // French soldier ---------------------------------------------------------------------------------------------------------
-export const Soldier: React.FC<Base & { kind?: "line" | "guard" | "ragged"; seed?: number; mood?: Mood; musket?: boolean }> = ({ kind = "line", seed = 0, mood = "stern", musket = true, blink = 0, talk = 0, look = 0, wave = 0, height = 800 }) => {
+export const Soldier: React.FC<Base & { kind?: "line" | "guard" | "ragged"; seed?: number; mood?: Mood; musket?: boolean; shako?: boolean }> = ({ kind = "line", seed = 0, mood = "stern", musket = true, shako = true, blink = 0, talk = 0, look = 0, wave = 0, height = 800 }) => {
   const [SK] = SKINS[seed % SKINS.length];
   const open = 10 * (1 - cl(blink));
   const rag = kind === "ragged";
@@ -302,7 +302,7 @@ export const Soldier: React.FC<Base & { kind?: "line" | "guard" | "ragged"; seed
           <path d="M 150 226 h 30 M 220 226 h 30" stroke="#f4f6f8" strokeWidth={4} opacity={0.8} />
         </g>
       )}
-      {kind === "line" && (
+      {kind === "line" && shako && (
         <g>
           {/* shako: black felt, brass eagle plate, tricolour cockade, red pompom, chin scales */}
           <path d="M 132 196 L 122 70 L 278 70 L 268 196 Z" fill="#16161a" stroke={INK} strokeWidth={LINE} strokeLinejoin="round" />
