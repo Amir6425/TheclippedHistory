@@ -213,7 +213,6 @@ const S0: React.FC = () => {
             <Truck x={-160} y={1350} s={0.7} t={t} />
             <Tank x={340} y={1360} s={0.72} t={t} flag />
             <Tank x={860} y={1340} s={0.66} t={t + 0.5} />
-            <Dust t={t} />
           </Cam>
           <Txt x={540} y={360} s={150} fill="#ffcc33" stroke="#000" sw={16} o={fade(t, 0, 0.25)}>JUNE 2023</Txt>
           <Badge x={540} y={480} k={pop(t, E(7))} text="→ MOSCOW" s={62} />
@@ -255,9 +254,6 @@ const S0: React.FC = () => {
     </Stage>
   );
 };
-const Dust: React.FC<{ t: number }> = ({ t }) => (
-  <g opacity={0.5}>{Array.from({ length: 8 }, (_, i) => <circle key={i} cx={((i * 160 - t * 120) % 1400 + 1400) % 1400 - 200} cy={1330 - (i % 3) * 30} r={50 + (i % 3) * 20} fill="#c8b890" />)}</g>
-);
 
 // S1 «How did Putin's own chef end up marching on Moscow?» — a split: top, the chef serving Putin; bottom, the column;
 // the two halves slide in from opposite sides.
@@ -267,7 +263,7 @@ const S1: React.FC = () => {
   return (
     <Stage>
       <rect width={W} height={H} fill="#141214" />
-      <g transform={`translate(${lerp(t, a, a + 0.45, -1100, 0)} 0)`}>
+      <g transform={`translate(${lerp(t, a, a + 0.25, -500, 0)} 0)`} opacity={fade(t, a, a + 0.12)}>
         <rect x={60} y={300} width={960} height={620} fill="#4a2e22" />
         <svg x={60} y={300} width={960} height={620} viewBox="0 0 960 620">
           <rect width={960} height={620} fill="#5a3a28" />
@@ -281,10 +277,10 @@ const S1: React.FC = () => {
         <rect x={60} y={300} width={960} height={620} fill="none" stroke="#ffcc33" strokeWidth={8} />
         <Badge x={300} y={290} k={pop(t, E(29))} text="PUTIN'S CHEF" s={54} bg="#1f3a8a" />
       </g>
-      <g transform={`translate(${lerp(t, E(31), E(31) + 0.45, 1100, 0)} 0)`}>
+      <g transform={`translate(${lerp(t, a + 0.15, a + 0.4, 500, 0)} 0)`} opacity={fade(t, a + 0.15, a + 0.27)}>
         <svg x={60} y={960} width={960} height={540} viewBox="0 0 960 540">
           <Sky top="#6a7a90" bot="#d8d0bc" id="s1b" />
-          <g transform="translate(0 -760)"><Highway y={1180} t={t} speed={300} /><Tank x={360} y={1360} s={0.7} t={t} flag /><Tank x={860} y={1340} s={0.6} t={t} /></g>
+          <g transform="translate(0 -900)"><Highway y={1180} t={t} speed={300} /><Tank x={380} y={1390} s={0.8} t={t} flag /><Tank x={900} y={1370} s={0.66} t={t + 0.4} /></g>
         </svg>
         <rect x={60} y={960} width={960} height={540} fill="none" stroke="#c4161c" strokeWidth={8} />
         <Badge x={780} y={1500} k={pop(t, E(33))} text="MARCHING ON MOSCOW" s={50} />
