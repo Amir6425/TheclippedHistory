@@ -154,6 +154,9 @@ export const MaduroSplitCover: React.FC = () => (
   />
 );
 
+import { Prigozhin as Prig, WagnerFlag } from "../en-prigozhin/cast";
+import { HotDogCart, Tank } from "../en-prigozhin/props";
+
 export const NapoleonSplitCover: React.FC = () => (
   <SplitCoverEN id="nc" left={["#a8601a", "#e8a840", "#f8e4b0"]} right={["#04060e", "#1a2440", "#2a4a6a"]}
     title={["Emperor of Europe…", "Died on a Rock"]} sizes={[96, 140]} label="NAPOLEON BONAPARTE"
@@ -163,5 +166,17 @@ export const NapoleonSplitCover: React.FC = () => (
     </g>}
     charLeft={ch(280, 760, 1260, <Napoleon variant="emperor" mood="smile" look={0.3} height={1260} />)}
     charRight={ch(810, 820, 1160, <Napoleon variant="exile" mood="neutral" look={-0.3} height={1160} />)}
+  />
+);
+
+export const PrigozhinSplitCover: React.FC = () => (
+  <SplitCoverEN id="pc" left={["#a8601a", "#e8a840", "#f8e4b0"]} right={["#060608", "#2a1410", "#6a2a14"]}
+    title={["Putin's Chef…", "Marched on Moscow"]} sizes={[110, 98]} label="YEVGENY PRIGOZHIN"
+    back={<g>
+      <g clipPath="url(#pccl)"><g transform="translate(300 1000)" opacity={0.3}>{Array.from({ length: 16 }, (_, i) => <path key={i} d="M 0 0 L -60 -1100 L 60 -1100 Z" fill="#fff4c0" transform={`rotate(${i * 22.5})`} />)}</g><HotDogCart x={170} y={1420} s={0.8} t={0} /></g>
+      <g clipPath="url(#pccr)"><g transform="translate(830 640)"><WagnerFlag w={200} t={0.4} /></g><Tank x={880} y={1440} s={0.6} t={0} flag /></g>
+    </g>}
+    charLeft={ch(280, 780, 1220, <Prig variant="chef" mood="smile" look={0.3} height={1220} />)}
+    charRight={ch(800, 800, 1200, <Prig variant="commander" mood="stern" look={-0.3} height={1200} />)}
   />
 );
