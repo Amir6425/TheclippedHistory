@@ -431,3 +431,18 @@ export const WagnerFlag: React.FC<{ w: number; t?: number; pole?: boolean }> = (
     </svg>
   );
 };
+
+// a dinner guest in a suit (the world leaders Putin brought to the restaurant are shown as anonymous guests)
+export const Guest: React.FC<Base & { seed?: number; mood?: Mood }> = ({ seed = 0, mood = "smile", blink = 0, talk = 0, look = 0, wave = 0, height = 800 }) => {
+  const [SK] = SKINS[seed % SKINS.length];
+  const open = 10 * (1 - cl(blink));
+  const J = ["#2a2e3a", "#3a3a3e", "#26303e", "#4a3e36"][seed % 4];
+  return (
+    <Box height={height}>
+      <Legs color={J} />
+      <Suit jacket={J} lapel="#1e222a" tie={["#7a1f2e", "#1f3a7a", "#2a5a3a", "#6a5a1e"][seed % 4]} broad={seed % 2 === 1} />
+      <Arms color={J} skin={SK} wave={wave} cuff="#f4f4f0" />
+      <Face seed={seed + 3} mood={mood} open={open} look={look} talk={talk} hair={seed % 3 === 2 ? "none" : "short"} />
+    </Box>
+  );
+};
