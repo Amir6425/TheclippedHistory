@@ -10,7 +10,7 @@ import { Maduro } from "../en-maduro/cast";
 import { Caracas, NYSkyline } from "../en-maduro/props";
 import { Napoleon } from "../en-napoleon/cast";
 import { Crown, RockIsland } from "../en-napoleon/props";
-import { Flames, Painting, Reichstag, WCDefs } from "../en-hitler/props";
+import { Fireball, Flames, Painting, Reichstag, WCDefs } from "../en-hitler/props";
 
 // The house split cover (as on the Persian covers): 1080x1920, diagonal split with a gold line, warm glow in the middle,
 // two big characters (then / now), a two-line title (white, then big yellow, thick black outline) and a red label.
@@ -155,6 +155,8 @@ export const MaduroSplitCover: React.FC = () => (
 );
 
 import { Prigozhin as Prig, WagnerFlag } from "../en-prigozhin/cast";
+import { Escobar, Villager } from "../en-escobar/cast";
+import { Airliner, MoneyPile } from "../en-escobar/props";
 import { HotDogCart, Tank } from "../en-prigozhin/props";
 
 export const NapoleonSplitCover: React.FC = () => (
@@ -178,5 +180,17 @@ export const PrigozhinSplitCover: React.FC = () => (
     </g>}
     charLeft={ch(280, 780, 1220, <Prig variant="chef" mood="smile" look={0.3} height={1220} />)}
     charRight={ch(800, 800, 1200, <Prig variant="commander" mood="stern" look={-0.3} height={1200} />)}
+  />
+);
+
+export const EscobarSplitCover: React.FC = () => (
+  <SplitCoverEN id="ec" left={["#a8601a", "#e8a840", "#f8e4b0"]} right={["#060608", "#2a1410", "#6a2a14"]}
+    title={["Robin Hood…", "or Terrorist?"]} sizes={[130, 130]} label="PABLO ESCOBAR"
+    back={<g>
+      <g clipPath="url(#eccl)"><g transform="translate(300 1000)" opacity={0.3}>{Array.from({ length: 16 }, (_, i) => <path key={i} d="M 0 0 L -60 -1100 L 60 -1100 Z" fill="#fff4c0" transform={`rotate(${i * 22.5})`} />)}</g><MoneyPile x={240} y={1600} k={1} s={0.7} /></g>
+      <g clipPath="url(#eccr)"><Airliner x={860} y={720} s={0.5} fall={0.3} t={0.3} /><Fireball x={900} y={790} k={0.7} s={0.7} /><Flames x={820} y={1500} w={300} h={160} t={0.4} /></g>
+    </g>}
+    charLeft={<>{ch(110, 1160, 520, <Villager seed={3} kind="kid" mood="smile" wave={0.7} height={520} />)}{ch(290, 760, 1220, <Escobar variant="boss" mood="smile" look={0.3} height={1220} />)}</>}
+    charRight={ch(800, 800, 1200, <Escobar variant="boss" mood="stern" look={-0.3} height={1200} />)}
   />
 );
