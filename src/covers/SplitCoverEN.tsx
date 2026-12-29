@@ -191,6 +191,6 @@ export const EscobarSplitCover: React.FC = () => (
       <g clipPath="url(#eccr)"><Airliner x={860} y={720} s={0.5} fall={0.3} t={0.3} /><Fireball x={900} y={790} k={0.7} s={0.7} /><Flames x={820} y={1500} w={300} h={160} t={0.4} /></g>
     </g>}
     charLeft={<>{ch(110, 1160, 520, <Villager seed={3} kind="kid" mood="smile" wave={0.7} height={520} />)}{ch(290, 760, 1220, <Escobar variant="boss" mood="smile" look={0.3} height={1220} />)}</>}
-    charRight={ch(800, 800, 1200, <Escobar variant="boss" mood="stern" look={-0.3} height={1200} />)}
+    charRight={ch(800, 800, 1200, <Escobar variant="fugitive" mood="stern" look={-0.3} height={1200} />)}
   />
 );
