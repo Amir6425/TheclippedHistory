@@ -446,3 +446,6 @@ export const Guest: React.FC<Base & { seed?: number; mood?: Mood }> = ({ seed = 
     </Box>
   );
 };
+
+// shared with the Escobar cast
+export { Box, Neck, Ears, Nose, Boots, Face, RifleAK, SKINS };
