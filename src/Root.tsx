@@ -14,6 +14,7 @@ import { MaduroCastSheet } from "./en-maduro/CastSheet";
 import { NapoleonCastSheet } from "./en-napoleon/CastSheet";
 import { PrigozhinCastSheet } from "./en-prigozhin/CastSheet";
 import { EscobarCastSheet } from "./en-escobar/CastSheet";
+import { ChapoCastSheet } from "./en-chapo/CastSheet";
 import { EscobarEN, ESC_FRAMES } from "./en-escobar/Video";
 import { PrigozhinEN, PRG_FRAMES } from "./en-prigozhin/Video";
 import { NapoleonEN, NAP_FRAMES } from "./en-napoleon/Video";
@@ -69,6 +70,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Napoleon-EN-YT" component={NapoleonEN} width={1080} height={1920} fps={30} durationInFrames={NAP_FRAMES} defaultProps={{ withAudio: true }} />
     <Composition id="Prigozhin-EN-YT" component={PrigozhinEN} width={1080} height={1920} fps={30} durationInFrames={PRG_FRAMES} defaultProps={{ withAudio: true }} />
     <Composition id="Escobar-EN-YT" component={EscobarEN} width={1080} height={1920} fps={30} durationInFrames={ESC_FRAMES} defaultProps={{ withAudio: true }} />
+    <Still id="Chapo-EN-Cast" component={ChapoCastSheet} width={1800} height={1340} />
     <Still id="Escobar-EN-Cast" component={EscobarCastSheet} width={1800} height={1960} />
     <Still id="Prigozhin-EN-Cast" component={PrigozhinCastSheet} width={1800} height={1960} />
     <Still id="Napoleon-EN-Cast" component={NapoleonCastSheet} width={1800} height={1960} />
