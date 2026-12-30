@@ -4,7 +4,7 @@ import { Composition, Still } from "remotion";
 import { binladenCover, ceausescuCover, EnCover, erdoganCover, hitlerCover, putinCover } from "./covers/EnCover";
 import { BinLadenCastSheet } from "./en-binladen/CastSheet";
 import { CeausescuCastSheet } from "./en-ceausescu/CastSheet";
-import { MaduroSplitCover, NapoleonSplitCover, PrigozhinSplitCover, EscobarSplitCover, AtaturkSplitCover, HashashinSplitCover, BinLadenSplitCover, CeausescuSplitCover, HitlerSplitCover } from "./covers/SplitCoverEN";
+import { MaduroSplitCover, NapoleonSplitCover, PrigozhinSplitCover, EscobarSplitCover, ChapoSplitCover, AtaturkSplitCover, HashashinSplitCover, BinLadenSplitCover, CeausescuSplitCover, HitlerSplitCover } from "./covers/SplitCoverEN";
 import { HitlerPainterCover } from "./covers/HitlerPainterCover";
 import { binladenQuestion, ceausescuQuestion, EndQuestion } from "./covers/EndQuestion";
 import { HitlerCastSheet } from "./en-hitler/CastSheet";
@@ -49,6 +49,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="Hashashin-EN-SplitCover" component={HashashinSplitCover} width={1080} height={1920} />
     <Still id="Maduro-EN-SplitCover" component={MaduroSplitCover} width={1080} height={1920} />
     <Still id="Napoleon-EN-SplitCover" component={NapoleonSplitCover} width={1080} height={1920} />
+    <Still id="Chapo-EN-SplitCover" component={ChapoSplitCover} width={1080} height={1920} />
     <Still id="Escobar-EN-SplitCover" component={EscobarSplitCover} width={1080} height={1920} />
     <Still id="Prigozhin-EN-SplitCover" component={PrigozhinSplitCover} width={1080} height={1920} />
     <Still id="Ataturk-EN-SplitCover" component={AtaturkSplitCover} width={1080} height={1920} />
